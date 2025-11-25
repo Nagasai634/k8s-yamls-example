@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  strategy:
+     type: RollingUpdate
+     rollingUpdate:
+       maxUnavailable: 1
+       maxSurge: 1
+  selector:
+     matchLabels:
+       app: nginx-deployment
+  template:
+     metadata:
+       name: nginx
+       labels: 
+         app: nginx-deployment
+     spec:
+       containers:
+         - name: nginx
+           image: nginx
+           ports:
+            - containerPort: 80
+
